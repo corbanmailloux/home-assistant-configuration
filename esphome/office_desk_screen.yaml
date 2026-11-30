@@ -293,7 +293,7 @@ font:
 
 image:
   - platform: file
-    file: https://corb.co/icons/logo.min.svg
+    file: resources/images/logo.min.svg
     id: boot_logo
     resize: 100x100
     type: RGB565
@@ -302,7 +302,7 @@ image:
     file: resources/images/office_screen_background.jpeg
     id: office_screen_background
     resize: 320x240
-    type: RGB
+    type: RGB565
 
 lvgl:
   displays:
@@ -1105,21 +1105,12 @@ binary_sensor:
             id: trigger_mac_alert
             icon: "\U000F010B" # mdi-car
             message: "Vehicle in Driveway"
-        - repeat:
+        - script.execute:
+            id: blink_led
             count: 5
-            then:
-              - light.turn_on:
-                  id: led
-                  brightness: 100%
-                  red: 100%
-                  green: 0%
-                  blue: 0%
-                  transition_length: 0ms
-              - delay: 250ms
-              - light.turn_off:
-                  id: led
-                  transition_length: 0ms
-              - delay: 100ms
+            red: 1.0
+            green: 0.0
+            blue: 0.0
     on_release:
       then:
         - script.execute: reset_mac_alert
@@ -1137,21 +1128,12 @@ binary_sensor:
             id: trigger_mac_alert
             icon: "\U000F0A48" # mdi-exit-run
             message: "Corban is away."
-        - repeat:
+        - script.execute:
+            id: blink_led
             count: 5
-            then:
-              - light.turn_on:
-                  id: led
-                  brightness: 100%
-                  red: 100%
-                  green: 100%
-                  blue: 0%
-                  transition_length: 0ms
-              - delay: 250ms
-              - light.turn_off:
-                  id: led
-                  transition_length: 0ms
-              - delay: 100ms
+            red: 1.0
+            green: 1.0
+            blue: 0.0
     on_release:
       then:
         - script.execute: reset_mac_alert
@@ -1405,6 +1387,31 @@ script:
       - lvgl.label.update:
           id: mac_window_alert_message
           text: "No active alert."
+
+  # Flash the LED `count` times in the given colour; keeps alert callers short.
+  - id: blink_led
+    mode: restart
+    parameters:
+      count: int
+      red: float
+      green: float
+      blue: float
+    then:
+      - repeat:
+          count: !lambda return count;
+          then:
+            - light.turn_on:
+                id: led
+                brightness: 100%
+                red: !lambda return red;
+                green: !lambda return green;
+                blue: !lambda return blue;
+                transition_length: 0ms
+            - delay: 250ms
+            - light.turn_off:
+                id: led
+                transition_length: 0ms
+            - delay: 100ms
 
 # Expose some buttons to Home Assistant for testing.
 button:

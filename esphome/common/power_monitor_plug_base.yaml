@@ -45,6 +45,7 @@ sensor:
     name: "WiFi Signal"
     update_interval: ${update_interval}
   - platform: cse7766
+    id: cse7766_sensor
     current:
       name: "Current"
       accuracy_decimals: 2
@@ -77,6 +78,7 @@ sensor:
     #     - throttle_average: ${update_interval}
 
   - platform: total_daily_energy #(Optional, not specific to cse7766)
+    id: plug_daily_energy
     name: "Daily Energy"
     power_id: my_power
     accuracy_decimals: 2

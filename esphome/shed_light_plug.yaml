@@ -4,10 +4,16 @@ substitutions:
 
 # Sonoff S31 (so sharing the base power monitoring config), but with a reed switch hardwired to the plug.
 
-# TODO: Consider removing the power monitoring sensors to reduce noise.
-
 packages:
   power_monitor_plug_base: !include common/power_monitor_plug_base.yaml
+
+# This plug only needs the relay and reed switch. Drop the inherited CSE7766
+# power-monitoring sensors and the UART/SNTP dependencies they pull in.
+sensor:
+  - id: !remove cse7766_sensor
+  - id: !remove plug_daily_energy
+uart: !remove
+time: !remove
 
 # Reed switch on GPIO4 with pull-up
 binary_sensor:

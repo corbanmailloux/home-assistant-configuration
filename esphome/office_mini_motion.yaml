@@ -1,6 +1,12 @@
 esphome:
   name: office-mini-motion
   friendly_name: Office Mini Motion
+  on_boot:
+    # The radar's own BLE radio is only needed for the phone app; leaving it on
+    # shares 2.4GHz with the ESP32 BLE proxy. Default it off after boot.
+    - priority: -100
+      then:
+        - switch.turn_off: ld2410_bluetooth
 
 esp32:
   board: esp32dev
@@ -77,6 +83,7 @@ switch:
       name: "LD2410 Engineering Mode"
     bluetooth:
       name: "LD2410 Bluetooth"
+      id: ld2410_bluetooth
 
 binary_sensor:
   - platform: gpio
