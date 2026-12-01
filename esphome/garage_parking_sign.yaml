@@ -179,6 +179,7 @@ number:
     max_value: 100
     step: 1
     restore_value: true
+    initial_value: 69
     unit_of_measurement: "%"
     icon: "mdi:brightness-percent"
 
@@ -192,6 +193,7 @@ number:
     max_value: 100
     step: 1
     restore_value: true
+    initial_value: 93
     unit_of_measurement: "%"
     icon: "mdi:palette"
 
@@ -205,6 +207,7 @@ number:
     max_value: 100
     step: 1
     restore_value: true
+    initial_value: 40
     unit_of_measurement: "%"
     icon: "mdi:palette"
 
@@ -218,6 +221,7 @@ number:
     max_value: 100
     step: 1
     restore_value: true
+    initial_value: 10
     unit_of_measurement: "%"
     icon: "mdi:palette"
 
@@ -332,6 +336,20 @@ number:
               color = Color(0, channel(100.0f), 0); // on target
             } else if (value < 0 && value > -10) {
               color = Color(channel(100.0f), 0, 0); // past target / too close
+            }
+
+            // The digits are drawn straight into the strip's LED buffer below, but an
+            // addressable light that is switched off scales every pixel by its local
+            // brightness (0 = black), so the drawing would be invisible. Switch the
+            // strip on once, with black as its color: `update_state` then paints black
+            // and sets the brightness the raw buffer writes need. Nothing is sent to
+            // the LEDs before the buffer is overwritten a few lines later.
+            if (!id(digit_display_light).current_values.is_on()) {
+              auto strip_call = id(digit_display_light).turn_on();
+              strip_call.set_transition_length(0);
+              strip_call.set_brightness(1.0f);
+              strip_call.set_rgb(0.0f, 0.0f, 0.0f);
+              strip_call.perform();
             }
 
             auto *strip = (esphome::light::AddressableLight *) id(digit_display_light).get_output();
