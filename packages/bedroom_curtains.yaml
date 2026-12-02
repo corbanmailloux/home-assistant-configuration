@@ -146,3 +146,38 @@ automation:
                 - cover.master_bedroom_curtain_right
             data:
               position: 0
+
+  # The motors have no "charging" entity, but they report battery percentage
+  # while plugged in: a charge climbs in ~3-4% steps every ~7 minutes. So the
+  # 100% crossing is itself the "this one is done" signal. This trigger fires
+  # only on a real crossing (unavailable blips and restarts are ignored), so
+  # a curtain sitting at 100% never re-notifies.
+  - alias: "Master bedroom curtains - Notify when fully charged"
+    id: 51809b9a-ef68-481b-9f19-ee4537c32129
+    mode: queued
+    triggers:
+      - alias: "Either curtain battery crosses 99%"
+        trigger: battery.level_crossed_threshold
+        target:
+          entity_id:
+            - sensor.master_bedroom_curtain_left_battery
+            - sensor.master_bedroom_curtain_right_battery
+        options:
+          threshold:
+            type: above
+            value:
+              number: 99
+          behavior: each
+          # Long enough to ignore a one-off bad reading.
+          for: "00:03:00"
+    actions:
+      - variables:
+          curtain: "{{ device_name(trigger.entity_id) }}"
+      - action: notify.corban
+        data:
+          title: "Curtain Fully Charged"
+          message: >-
+            {{ curtain }} is at 100%.
+          data:
+            tag: "curtain_charged_{{ trigger.entity_id }}" # Per-curtain, so simultaneous ones both stay visible
+            group: "curtain-charging"
