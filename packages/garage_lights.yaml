@@ -32,6 +32,10 @@ template:
           seconds: 10
         state: "on" # Covered by auto_off.
 
+  # Motion also comes from the openers' obstruction (safety beam) sensors: when a door is
+  # left open, anything crossing the doorway breaks the beam for a second or two, which is
+  # the only "motion" the far end of the garage ever sees. Only counted while the door
+  # isn't closed, so a stray beam break behind a shut door can't switch the lights on.
   - binary_sensor:
       - name: "Garage Assumed Motion"
         unique_id: 75e72911-0217-4df9-a900-f7808bb0081e
@@ -39,7 +43,15 @@ template:
         state: >-
           {{
             is_state('binary_sensor.garage_door_just_opened', 'on') or
-            is_state('binary_sensor.garage_opener_motion_sensor_occupancy', 'on')
+            is_state('binary_sensor.garage_opener_motion_sensor_occupancy', 'on') or
+            (
+              not is_state('cover.ratgdo_left_garage_door_door', 'closed') and
+              is_state('binary_sensor.ratgdo_left_garage_door_obstruction', 'on')
+            ) or
+            (
+              not is_state('cover.ratgdo_right_garage_door_door', 'closed') and
+              is_state('binary_sensor.ratgdo_right_garage_door_obstruction', 'on')
+            )
           }}
 
 automation:
