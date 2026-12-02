@@ -45,6 +45,31 @@ automation:
           entity_id: >-
             {{ trigger.id }}
 
+  # The range sensors are idle whenever a door isn't open (see the poll switches
+  # above), so the parking sign knows nothing about a bay once the car is parked.
+  # Press the device's measure button when the door finishes closing: the device
+  # polls its sensor for a few seconds and updates "Vehicle in Left/Right Bay"
+  # from the result, so the bay state reflects where the car actually ended up
+  # rather than the last reading from the pull-in.
+  - id: f3cfc060-0997-49cc-8868-e552439718db
+    alias: Garage Parking Sign - Measure Bay When Door Closes
+    mode: parallel # Both doors can close at once; each bay measures independently.
+    max: 2
+    triggers:
+      - trigger: garage_door.closed
+        target:
+          entity_id: cover.ratgdo_left_garage_door_door
+        id: button.garage_parking_sign_measure_bay_occupancy_left
+      - trigger: garage_door.closed
+        target:
+          entity_id: cover.ratgdo_right_garage_door_door
+        id: button.garage_parking_sign_measure_bay_occupancy_right
+    actions:
+      - alias: Start the measurement window on the device
+        action: button.press
+        target:
+          entity_id: "{{ trigger.id }}"
+
 script:
   parking_sign_clear_display:
     alias: "Clear Parking Sign Display"

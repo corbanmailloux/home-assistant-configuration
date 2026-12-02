@@ -1,10 +1,22 @@
 substitutions:
   device_name: "garage-parking-sign"
   friendly_name: Garage Parking Sign
+  # How long a measurement window polls for. The moving average on each range
+  # sensor needs ~1s to publish its first value; this is several times that.
+  measure_window: "5s"
 
 esphome:
   name: "${device_name}"
   friendly_name: "${friendly_name}"
+  on_boot:
+    # Template binary sensors start out unknown, so republish the latched bay
+    # state that `globals` restored. Runs after component setup (negative
+    # priority), otherwise the binary sensors don't exist yet.
+    priority: -100
+    then:
+      - lambda: |-
+          id(left_bay_vehicle).publish_state(id(left_bay_occupied));
+          id(right_bay_vehicle).publish_state(id(right_bay_occupied));
 
 esp32:
   board: esp32doit-devkit-v1
@@ -42,17 +54,89 @@ switch:
     icon: mdi:update
     id: poll_range_sensor_right
 
+# ---------------------------------------------------------------------------
+# Bay occupancy
+# ---------------------------------------------------------------------------
+# A range sensor only knows anything while something is polling it, so the bays
+# are measured on demand: once a garage door has finished closing, HA presses
+# that bay's measure button, the sensor polls for `measure_window`, and the
+# latched "vehicle in bay" state is decided from the last averaged reading.
+#
+# The assumption is deliberately simple - a reading within "Bay Tolerance" of the
+# bay's target distance means a car is parked there. A too-far reading or no echo
+# at all (NaN, which is what the sensor reports with nothing in front of it)
+# means the bay is empty.
+#
+# The result is latched on the device rather than in HA: one read-only entity per
+# bay, and the state survives an HA restart. `globals` keeps it across reboots of
+# the ESP itself.
+globals:
+  # Set while a measure window is open; the interval below polls whenever this or
+  # the HA poll switch is on, so a live sign is never interrupted.
+  - id: measuring_left_bay
+    type: bool
+    initial_value: "false"
+  - id: measuring_right_bay
+    type: bool
+    initial_value: "false"
+  # Last averaged reading seen inside a measure window (NaN until one arrives).
+  - id: left_bay_last_distance
+    type: float
+    initial_value: "NAN"
+  - id: right_bay_last_distance
+    type: float
+    initial_value: "NAN"
+  # Persisted copy of each published binary sensor, republished in on_boot.
+  - id: left_bay_occupied
+    type: bool
+    restore_value: true
+    initial_value: "false"
+  - id: right_bay_occupied
+    type: bool
+    restore_value: true
+    initial_value: "false"
+
+button:
+  - platform: template
+    name: "Measure Bay Occupancy - Left"
+    id: measure_left_bay
+    icon: mdi:car-clock
+    on_press:
+      - script.execute: measure_left_bay_window
+  - platform: template
+    name: "Measure Bay Occupancy - Right"
+    id: measure_right_bay
+    icon: mdi:car-clock
+    on_press:
+      - script.execute: measure_right_bay_window
+
+binary_sensor:
+  - platform: template
+    name: "Vehicle in Left Bay"
+    id: left_bay_vehicle
+    device_class: occupancy
+    icon: mdi:car
+  - platform: template
+    name: "Vehicle in Right Bay"
+    id: right_bay_vehicle
+    device_class: occupancy
+    icon: mdi:car
+
 interval:
   - interval: 100ms
     then:
       - if:
           condition:
-            switch.is_on: poll_range_sensor_left
+            or:
+              - switch.is_on: poll_range_sensor_left
+              - lambda: "return id(measuring_left_bay);"
           then:
             - component.update: ultrasonic_sensor_left
       - if:
           condition:
-            switch.is_on: poll_range_sensor_right
+            or:
+              - switch.is_on: poll_range_sensor_right
+              - lambda: "return id(measuring_right_bay);"
           then:
             - component.update: ultrasonic_sensor_right
 
@@ -76,6 +160,11 @@ sensor:
       - timeout: 1000ms # When polling stops, reset to NaN so the sign clears.
     on_value:
       then:
+        # Keep the latest averaged reading while a measure window is open; the
+        # script that closes the window decides the bay state from it.
+        - lambda: |-
+            if (id(measuring_left_bay))
+              id(left_bay_last_distance) = x;
         - script.execute:
             id: update_sign
             distance: !lambda return x;
@@ -96,6 +185,9 @@ sensor:
       - timeout: 1000ms # When polling stops, reset to NaN so the sign clears.
     on_value:
       then:
+        - lambda: |-
+            if (id(measuring_right_bay))
+              id(right_bay_last_distance) = x;
         - script.execute:
             id: update_sign
             distance: !lambda return x;
@@ -168,6 +260,22 @@ number:
     restore_value: true
     unit_of_measurement: "inches"
     icon: "mdi:map-marker-distance"
+
+  # How close to a bay's target distance a measurement has to land before the
+  # bay counts as occupied. Exposed here so it can be tuned without reflashing.
+  - platform: template
+    name: Bay Occupancy Tolerance
+    id: bay_tolerance
+    optimistic: true
+    mode: box
+    entity_category: config
+    min_value: 0
+    max_value: 24
+    step: 1
+    restore_value: true
+    initial_value: 8
+    unit_of_measurement: "inches"
+    icon: "mdi:plus-minus-variant"
 
   - platform: template
     name: Digit Brightness
@@ -370,6 +478,46 @@ number:
 # Show the measurement
 # ---------------------------------------------------------------------------
 script:
+  # One-shot measurement window: poll for `measure_window`, then latch the bay
+  # state from the last averaged reading.
+  - id: measure_left_bay_window
+    mode: single
+    then:
+      - lambda: |-
+          id(left_bay_last_distance) = NAN;
+          id(measuring_left_bay) = true;
+      - delay: ${measure_window}
+      - lambda: |-
+          id(measuring_left_bay) = false;
+          const float distance = id(left_bay_last_distance);
+          const float target = id(target_distance_left).state;
+          // NaN (no echo) or a reading outside the tolerance both mean "empty".
+          const bool occupied = !isnan(distance) && target > 0.0f &&
+                                fabsf(distance - target) <= id(bay_tolerance).state;
+          // Runs on every door close, so only report real changes.
+          if (id(left_bay_vehicle).state != occupied)
+            id(left_bay_vehicle).publish_state(occupied);
+          if (id(left_bay_occupied) != occupied)
+            id(left_bay_occupied) = occupied;
+
+  - id: measure_right_bay_window
+    mode: single
+    then:
+      - lambda: |-
+          id(right_bay_last_distance) = NAN;
+          id(measuring_right_bay) = true;
+      - delay: ${measure_window}
+      - lambda: |-
+          id(measuring_right_bay) = false;
+          const float distance = id(right_bay_last_distance);
+          const float target = id(target_distance_right).state;
+          const bool occupied = !isnan(distance) && target > 0.0f &&
+                                fabsf(distance - target) <= id(bay_tolerance).state;
+          if (id(right_bay_vehicle).state != occupied)
+            id(right_bay_vehicle).publish_state(occupied);
+          if (id(right_bay_occupied) != occupied)
+            id(right_bay_occupied) = occupied;
+
   - id: update_sign
     parameters:
       distance: float
