@@ -756,18 +756,17 @@
                   "name": "TV"
                 },
                 {
+                  "type": "tile",
+                  "entity": "cover.living_room_window_1_curtains",
+                  "name": "Curtains",
+                  "hide_state": true,
+                  "vertical": false,
                   "features": [
                     {
                       "type": "cover-open-close"
                     }
                   ],
-                  "type": "tile",
-                  "entity": "cover.living_room_window_1_curtains",
-                  "features_position": "inline",
-                  "vertical": false,
-                  "icon": "",
-                  "hide_state": true,
-                  "name": " "
+                  "features_position": "inline"
                 }
               ]
             },
@@ -823,65 +822,29 @@
               "type": "horizontal-stack",
               "cards": [
                 {
-                  "type": "custom:mushroom-fan-card",
-                  "fill_container": true,
-                  "show_percentage_control": true,
-                  "collapsible_controls": true,
-                  "icon_animation": false,
-                  "name": "Fan",
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "icon": "mdi:ceiling-fan",
-                  "entity": "fan.master_bedroom_ceiling_fan"
+                  "type": "tile",
+                  "entity": "fan.master_bedroom_ceiling_fan",
+                  "name": "Ceiling Fan",
+                  "hide_state": false,
+                  "vertical": false,
+                  "features": [
+                    {
+                      "type": "fan-speed"
+                    }
+                  ],
+                  "features_position": "bottom"
                 },
                 {
-                  "type": "custom:mushroom-fan-card",
-                  "entity": "fan.office_air_purifier",
-                  "name": "Air Purifier",
-                  "icon_animation": false,
-                  "fill_container": true,
-                  "show_percentage_control": false,
-                  "collapsible_controls": true,
-                  "tap_action": {
-                    "action": "more-info"
-                  },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "type": "custom:mushroom-cover-card",
+                  "type": "tile",
                   "entity": "cover.master_bedroom_curtains",
                   "name": "Curtains",
-                  "fill_container": true,
-                  "show_position_control": true,
-                  "show_buttons_control": true,
-                  "layout": "horizontal",
-                  "show_tilt_position_control": false,
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "tap_action": {
-                    "action": "more-info"
-                  }
+                  "vertical": false,
+                  "features": [
+                    {
+                      "type": "cover-position-favorite"
+                    }
+                  ],
+                  "features_position": "bottom"
                 }
               ]
             },
@@ -1316,21 +1279,6 @@
                   "grid_options": {
                     "columns": 12
                   }
-                },
-                {
-                  "show_state": false,
-                  "show_name": true,
-                  "camera_view": "auto",
-                  "fit_mode": "cover",
-                  "type": "picture-entity",
-                  "entity": "camera.litter_box_medium_resolution_channel",
-                  "tap_action": {
-                    "action": "more-info"
-                  },
-                  "grid_options": {
-                    "columns": 12
-                  },
-                  "name": "Litter Box / Side Door"
                 }
               ]
             },
@@ -1485,16 +1433,6 @@
                       "secondary_info": "last_changed"
                     },
                     {
-                      "entity": "cover.ratgdo_left_garage_door_door",
-                      "name": "Left Garage Door",
-                      "secondary_info": "last_changed"
-                    },
-                    {
-                      "entity": "cover.ratgdo_right_garage_door_door",
-                      "name": "Right Garage Door",
-                      "secondary_info": "last_changed"
-                    },
-                    {
                       "entity": "binary_sensor.garage_side_person_door_contact",
                       "name": "Garage Side Door"
                     },
@@ -1511,6 +1449,68 @@
                       "name": "Basement Exterior Door"
                     }
                   ]
+                },
+                {
+                  "type": "heading",
+                  "heading": "Garage Bays",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:car"
+                },
+                {
+                  "type": "tile",
+                  "entity": "cover.ratgdo_left_garage_door_door",
+                  "name": "Left",
+                  "hide_state": false,
+                  "vertical": false,
+                  "features": [
+                    {
+                      "type": "cover-open-close"
+                    }
+                  ],
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "cover.ratgdo_right_garage_door_door",
+                  "name": "Right",
+                  "hide_state": false,
+                  "vertical": false,
+                  "features": [
+                    {
+                      "type": "cover-open-close"
+                    }
+                  ],
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "binary_sensor.garage_parking_sign_vehicle_in_left_bay",
+                  "name": "Phoebe (Left)",
+                  "icon": "mdi:car",
+                  "color": "green",
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "binary_sensor.garage_parking_sign_vehicle_in_right_bay",
+                  "name": "Charlie (Right)",
+                  "icon": "mdi:car",
+                  "color": "deep-orange",
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "features_position": "bottom"
                 }
               ]
             },
@@ -1650,6 +1650,19 @@
                       }
                     ],
                     "exclude": [
+                      {
+                        "name": "state",
+                        "value": 60,
+                        "operator": ">="
+                      },
+                      {
+                        "name": "state",
+                        "value": "unavailable"
+                      },
+                      {
+                        "name": "state",
+                        "value": "unknown"
+                      },
                       {
                         "name": "entity_id",
                         "value": "binary_sensor.*"
