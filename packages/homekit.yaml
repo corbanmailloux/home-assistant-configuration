@@ -42,7 +42,6 @@ homekit:
         - cover.master_bedroom_curtains
         # - light.bed_lighting_rgb_light
         - light.master_bedroom_headboard
-        - fan.office_air_purifier
 
         # Lucy's Bedroom
         - light.lucys_bedroom_ceiling_fan_light
