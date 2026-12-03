@@ -157,7 +157,7 @@ automation:
           for: "00:03:00"
     actions:
       - variables:
-          curtain: "{{ device_name(trigger.entity_id) }}"
+          curtain: "{{ area_name(trigger.entity_id) }} {{ device_name(trigger.entity_id) }}"
       - action: notify.corban
         data:
           title: "Curtain Fully Charged"
