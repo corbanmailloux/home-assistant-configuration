@@ -2878,3 +2878,26 @@
         push:
           interruption-level: critical
   mode: single
+- id: '1796183682603'
+  alias: Stairs Bottom Config Single Press - Turn on Bedside Button Light
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 6239543fc9a684fbba5d4af77ccdf052
+    type: action
+    subtype: aux_config_single
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.bluetooth_proxy_master_bedroom_light
+    data:
+      rgb_color:
+      - 255
+      - 142
+      - 15
+      brightness_pct: 100
+      transition: 2
+  mode: single
