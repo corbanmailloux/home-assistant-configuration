@@ -716,10 +716,11 @@
               "cards": [
                 {
                   "type": "tile",
-                  "entity": "light.reading_lamp",
+                  "entity": "light.living_room_colored_light",
                   "features_position": "bottom",
                   "vertical": false,
-                  "icon": "mdi:book-open-blank-variant-outline"
+                  "icon": "",
+                  "name": "Colored Light"
                 },
                 {
                   "type": "tile",
@@ -861,35 +862,59 @@
               "type": "horizontal-stack",
               "cards": [
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.office_ceiling",
-                  "fill_container": true,
-                  "show_brightness_control": true,
-                  "collapsible_controls": true,
-                  "show_color_temp_control": false,
-                  "double_tap_action": {
-                    "action": "more-info"
+                  "name": {
+                    "type": "entity"
                   },
-                  "name": "Ceiling",
-                  "icon": "",
-                  "hold_action": {
-                    "action": "more-info"
-                  }
+                  "show_entity_picture": false,
+                  "hide_state": false,
+                  "vertical": false,
+                  "features_position": "bottom"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.key_light_air_1",
                   "name": "Key Light",
-                  "icon": "mdi:light-flood-down",
-                  "fill_container": true,
-                  "show_brightness_control": true,
-                  "use_light_color": false,
-                  "show_color_temp_control": true,
-                  "collapsible_controls": true,
-                  "show_color_control": false,
-                  "double_tap_action": {
-                    "action": "more-info"
-                  }
+                  "show_entity_picture": false,
+                  "hide_state": false,
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.office_motion_lights_override",
+                  "name": "Override Motion",
+                  "icon": "mdi:motion-sensor-off",
+                  "hide_state": false,
+                  "vertical": false,
+                  "features_position": "bottom"
+                }
+              ]
+            },
+            {
+              "type": "custom:button-card",
+              "name": "Lucy",
+              "entity": "sensor.lucys_bedroom_temperature_temperature",
+              "template": "header_temperature_clickable"
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "type": "tile",
+                  "entity": "light.lucys_dresser_lamp",
+                  "name": "Lucy's Lamp",
+                  "hide_state": false,
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lucys_bedroom_ceiling_fan_light",
+                  "name": "Lucy's Fan Light",
+                  "vertical": false,
+                  "features_position": "bottom"
                 }
               ]
             },
@@ -1093,43 +1118,6 @@
                 },
                 {
                   "type": "custom:mushroom-light-card",
-                  "entity": "light.garage_lights",
-                  "name": "Openers",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
-                  "icon": "mdi:engine-outline"
-                }
-              ]
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "type": "custom:mushroom-light-card",
-                  "entity": "light.sunporch_string_lights",
-                  "name": "Sunporch",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
-                  "icon": ""
-                },
-                {
-                  "type": "custom:mushroom-light-card",
                   "entity": "light.sunporch_sconces",
                   "name": "Sunporch",
                   "tap_action": {
@@ -1143,22 +1131,6 @@
                   },
                   "secondary_info": "none",
                   "icon": "mdi:wall-sconce"
-                },
-                {
-                  "type": "custom:mushroom-light-card",
-                  "entity": "light.exterior_lights",
-                  "name": "Exterior",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
-                  "icon": "mdi:coach-lamp-variant"
                 }
               ]
             },
@@ -1170,6 +1142,13 @@
             {
               "type": "horizontal-stack",
               "cards": [
+                {
+                  "type": "tile",
+                  "entity": "light.exterior_lights",
+                  "name": "Exterior",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
                 {
                   "type": "tile",
                   "entity": "light.garage_wled_garage_main",
@@ -1255,78 +1234,6 @@
             }
           ],
           "sections": [
-            {
-              "type": "grid",
-              "column_span": 2,
-              "cards": [
-                {
-                  "type": "heading",
-                  "heading": "Cameras",
-                  "heading_style": "title",
-                  "icon": "mdi:cctv"
-                },
-                {
-                  "type": "picture-entity",
-                  "entity": "camera.driveway_medium_resolution_channel",
-                  "camera_view": "auto",
-                  "fit_mode": "cover",
-                  "name": "Driveway",
-                  "show_name": true,
-                  "show_state": false,
-                  "tap_action": {
-                    "action": "more-info"
-                  },
-                  "grid_options": {
-                    "columns": 12
-                  }
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "heading",
-                  "heading": "Litter Robot",
-                  "heading_style": "title",
-                  "icon": "mdi:cat"
-                },
-                {
-                  "type": "gauge",
-                  "entity": "sensor.litter_robot_4_litter_level",
-                  "name": {
-                    "type": "entity"
-                  },
-                  "needle": false,
-                  "severity": {
-                    "green": 70,
-                    "yellow": 30,
-                    "red": 0
-                  },
-                  "grid_options": {
-                    "columns": 6,
-                    "rows": 2
-                  }
-                },
-                {
-                  "type": "gauge",
-                  "entity": "sensor.litter_robot_4_waste_drawer",
-                  "grid_options": {
-                    "columns": 6,
-                    "rows": 2
-                  },
-                  "name": {
-                    "type": "entity"
-                  },
-                  "severity": {
-                    "green": 0,
-                    "yellow": 50,
-                    "red": 80
-                  },
-                  "needle": false
-                }
-              ]
-            },
             {
               "type": "grid",
               "cards": [
@@ -1519,65 +1426,65 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "Recent Detections",
+                  "heading": "Cameras",
                   "heading_style": "title",
-                  "icon": "mdi:motion-sensor"
+                  "icon": "mdi:cctv"
                 },
                 {
-                  "type": "logbook",
-                  "hours_to_show": 48,
-                  "name_detail": "auto",
-                  "target": {
-                    "entity_id": [
-                      "binary_sensor.driveway_person_detected",
-                      "binary_sensor.driveway_vehicle_detected",
-                      "binary_sensor.main_doorbell_person",
-                      "binary_sensor.litter_box_person_detected"
-                    ]
+                  "type": "picture-entity",
+                  "entity": "camera.driveway_medium_resolution_channel",
+                  "camera_view": "auto",
+                  "fit_mode": "cover",
+                  "name": "Driveway",
+                  "show_name": true,
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "more-info"
                   },
-                  "state_filter": [
-                    "on",
-                    "off"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
                 {
                   "type": "heading",
-                  "heading": "Main Door Activity",
+                  "heading": "Litter Robot",
                   "heading_style": "title",
-                  "icon": "mdi:door-open"
+                  "icon": "mdi:cat"
                 },
                 {
-                  "type": "logbook",
-                  "name_detail": "auto",
+                  "type": "gauge",
+                  "entity": "sensor.litter_robot_4_litter_level",
+                  "name": {
+                    "type": "entity"
+                  },
+                  "needle": false,
+                  "severity": {
+                    "green": 70,
+                    "yellow": 30,
+                    "red": 0
+                  },
                   "grid_options": {
-                    "columns": "full"
+                    "columns": 6,
+                    "rows": 2
+                  }
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.litter_robot_4_waste_drawer",
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
                   },
-                  "target": {
-                    "entity_id": [
-                      "lock.side_door",
-                      "binary_sensor.front_door"
-                    ]
+                  "name": {
+                    "type": "entity"
                   },
-                  "state_filter": [
-                    "off",
-                    "jammed",
-                    "locked",
-                    "open",
-                    "on",
-                    "unlocked"
-                  ],
-                  "hours_to_show": 48
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
+                  "severity": {
+                    "green": 0,
+                    "yellow": 50,
+                    "red": 80
+                  },
+                  "needle": false
+                },
                 {
                   "type": "heading",
                   "heading": "Cat Chores",
@@ -1628,6 +1535,62 @@
                   "entity": "input_datetime.litter_box_last_full_clean",
                   "vertical": false,
                   "features_position": "bottom"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Recent Detections",
+                  "heading_style": "title",
+                  "icon": "mdi:motion-sensor"
+                },
+                {
+                  "type": "logbook",
+                  "hours_to_show": 48,
+                  "name_detail": "auto",
+                  "target": {
+                    "entity_id": [
+                      "binary_sensor.driveway_person_detected",
+                      "binary_sensor.driveway_vehicle_detected",
+                      "binary_sensor.main_doorbell_person",
+                      "binary_sensor.litter_box_person_detected"
+                    ]
+                  },
+                  "state_filter": [
+                    "on",
+                    "off"
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "heading": "Main Door Activity",
+                  "heading_style": "title",
+                  "icon": "mdi:door-open"
+                },
+                {
+                  "type": "logbook",
+                  "name_detail": "auto",
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "target": {
+                    "entity_id": [
+                      "lock.side_door",
+                      "binary_sensor.front_door"
+                    ]
+                  },
+                  "state_filter": [
+                    "off",
+                    "jammed",
+                    "locked",
+                    "open",
+                    "on",
+                    "unlocked"
+                  ],
+                  "hours_to_show": 48
                 }
               ]
             },
@@ -1716,8 +1679,9 @@
               ]
             }
           ],
-          "max_columns": 3,
-          "cards": []
+          "cards": [],
+          "dense_section_placement": true,
+          "max_columns": 3
         },
         {
           "title": "Security",

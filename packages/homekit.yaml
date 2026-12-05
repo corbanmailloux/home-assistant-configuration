@@ -11,6 +11,7 @@ homekit:
         - light.living_room_ceiling_lights # Zigbee group
         - light.living_room_cabinet_lights
         - light.reading_lamp
+        - light.living_room_colored_light
         - input_boolean.movie_mode_active
         - cover.living_room_window_1_curtains # Cover group
         # - fan.living_room_fan # Seasonal

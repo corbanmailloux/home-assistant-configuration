@@ -1217,7 +1217,7 @@
       - light.living_room_corner_lamp
   mode: single
 - id: '1745702457597'
-  alias: Living Room Switch 3 - Toggle Reading Lamp
+  alias: Living Room Switch 3 - Toggle Colored Light
   description: ''
   triggers:
   - domain: mqtt
@@ -1231,7 +1231,7 @@
     metadata: {}
     data: {}
     target:
-      entity_id: light.reading_lamp
+      entity_id: light.living_room_colored_light
   mode: single
 - id: '1746243913739'
   alias: Notify if Garage Door is Left Open When Leaving
@@ -1900,13 +1900,13 @@
       switch_device: 53afe29f4d972deb626552ed9a4f89f6
       light_entity: light.living_room_corner_lamp
 - id: '1756139451249'
-  alias: Hold-to-Cycle Brightness - Living Room Reading Lamp
+  alias: Hold-to-Cycle Brightness - Living Room Colored Light
   description: ''
   use_blueprint:
     path: corbanmailloux/inovelli_hold_to_dim.yaml
     input:
       switch_device: ff32bc927588740f5739a61d42afee60
-      light_entity: light.reading_lamp
+      light_entity: light.living_room_colored_light
 - id: '1756155639815'
   alias: Master Bedroom Proxy Button Actions
   description: ''
