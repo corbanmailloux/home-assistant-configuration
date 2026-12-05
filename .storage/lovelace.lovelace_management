@@ -830,7 +830,8 @@
                   "type": "entities",
                   "entities": [
                     {
-                      "entity": "light.wall_display_fridge_screen"
+                      "entity": "light.wall_display_fridge_screen",
+                      "name": "Wall Display Screen"
                     },
                     {
                       "entity": "script.tablet_wall_display_reload"
@@ -838,6 +839,11 @@
                     {
                       "entity": "script.tablet_wall_display_restart",
                       "icon": "mdi:power-cycle"
+                    },
+                    {
+                      "entity": "button.gaming_pc_wake",
+                      "name": "Wake Gaming PC",
+                      "icon": "mdi:power"
                     },
                     {
                       "entity": "button.biden_shutdown",
