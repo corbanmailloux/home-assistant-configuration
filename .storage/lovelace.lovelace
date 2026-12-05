@@ -927,51 +927,48 @@
               "type": "horizontal-stack",
               "cards": [
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.kitchen_bar_light",
-                  "name": "Bar",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Bar",
                   "icon": "mdi:table-furniture"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.kitchen_main_lights",
-                  "name": "Kitchen",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Kitchen",
                   "icon": "mdi:chef-hat"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.first_floor_hall_light",
-                  "name": "FL1 Hall",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "FL1 Hall",
                   "icon": "mdi:light-recessed"
                 }
               ]
@@ -980,51 +977,47 @@
               "type": "horizontal-stack",
               "cards": [
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.dining_room_light",
-                  "name": "Dining",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none"
+                  "name": "Dining"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.front_entry_lights",
-                  "name": "Entry",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Entry",
                   "icon": "mdi:lightbulb-variant-outline"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.mudroom_lamp",
-                  "name": "Mudroom",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
-                  "icon": ""
+                  "name": "Mudroom"
                 }
               ]
             },
@@ -1032,51 +1025,47 @@
               "type": "horizontal-stack",
               "cards": [
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.upstairs_hall_light",
-                  "name": "FL2 Hall",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "FL2 Hall",
                   "icon": "mdi:stairs-up"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.guest_bedroom_ceiling_fan_light",
-                  "name": "Guest",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Guest",
                   "icon": "mdi:globe-light"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.fairy_lights",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
-                  "icon": "",
                   "name": "Fairy Lights"
                 }
               ]
@@ -1085,51 +1074,48 @@
               "type": "horizontal-stack",
               "cards": [
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.basement_lights",
-                  "name": "Basement",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Basement",
                   "icon": "mdi:stairs-down"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.garage_main_lights",
-                  "name": "Garage",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Garage",
                   "icon": "mdi:garage"
                 },
                 {
-                  "type": "custom:mushroom-light-card",
+                  "type": "tile",
                   "entity": "light.sunporch_sconces",
-                  "name": "Sunporch",
+                  "hide_state": true,
+                  "vertical": false,
+                  "features_position": "bottom",
                   "tap_action": {
+                    "action": "more-info"
+                  },
+                  "icon_tap_action": {
                     "action": "toggle"
                   },
-                  "double_tap_action": {
-                    "action": "more-info"
-                  },
-                  "hold_action": {
-                    "action": "more-info"
-                  },
-                  "secondary_info": "none",
+                  "name": "Sunporch",
                   "icon": "mdi:wall-sconce"
                 }
               ]
@@ -1184,14 +1170,16 @@
                       "type": "tile",
                       "entity": "light.christmas_tree_lights",
                       "name": "Tree",
+                      "hide_state": true,
                       "vertical": false,
                       "features_position": "bottom"
                     },
                     {
                       "type": "tile",
                       "entity": "switch.exterior_christmas_lights",
-                      "name": "Exterior Lights",
+                      "name": "Exterior Holiday Lights",
                       "show_entity_picture": false,
+                      "hide_state": true,
                       "vertical": false,
                       "features_position": "bottom"
                     }
