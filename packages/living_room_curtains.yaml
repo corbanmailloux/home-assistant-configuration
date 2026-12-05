@@ -141,7 +141,26 @@ automation:
     id: d3f5dc22-7b18-4a1f-aa3f-11804592c4f7
     mode: queued
     triggers:
-      - alias: "Either curtain battery crosses 99%"
+      # The gauge sometimes parks at 98-99% for hours instead of ever showing
+      # 100%, so a long stay in that band also counts as "done". Staying
+      # inside the band is required: crossing to 100% cancels this timer, so
+      # a curtain that does report 100% notifies once (via the trigger below).
+      - alias: "Either curtain battery holds at 98-99% for an hour"
+        trigger: battery.level_crossed_threshold
+        target:
+          entity_id:
+            - sensor.living_room_curtain_left_battery
+            - sensor.living_room_curtain_right_battery
+        options:
+          threshold:
+            type: between
+            value_min:
+              number: 98
+            value_max:
+              number: 99
+          behavior: each
+          for: "01:00:00"
+      - alias: "Either curtain battery reports 100%"
         trigger: battery.level_crossed_threshold
         target:
           entity_id:
@@ -154,7 +173,7 @@ automation:
               number: 99
           behavior: each
           # Long enough to ignore a one-off bad reading.
-          for: "00:03:00"
+          for: "00:02:00"
     actions:
       - variables:
           curtain: "{{ area_name(trigger.entity_id) }} {{ device_name(trigger.entity_id) }}"
@@ -162,7 +181,7 @@ automation:
         data:
           title: "Curtain Fully Charged"
           message: >-
-            {{ curtain }} is at 100%.
+            {{ curtain }} is at {{ states(trigger.entity_id) }}%.
           data:
             tag: "curtain_charged_{{ trigger.entity_id }}" # Per-curtain, so simultaneous ones both stay visible
             group: "curtain-charging"
