@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "minor_version": 3,
+  "minor_version": 5,
   "key": "energy",
   "data": {
     "energy_sources": [
       {
         "type": "grid",
-        "cost_adjustment_day": 0.0,
         "stat_energy_from": "sensor.home_energy_monitor_total_daily_energy",
         "stat_cost": null,
         "entity_energy_price": "sensor.energy_cost_per_wh",
@@ -83,6 +82,7 @@
         "name": "FL1 Lighting (Partial)"
       }
     ],
-    "device_consumption_water": []
+    "device_consumption_water": [],
+    "device_consumption_gas": []
   }
 }

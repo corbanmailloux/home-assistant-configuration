@@ -60,7 +60,7 @@
         "id": "39a732e40929449aab2045af85893af1"
       },
       {
-        "url": "/local/community/apexcharts-card/apexcharts-card.js?v=331701152223",
+        "url": "/local/community/apexcharts-card/apexcharts-card.js?v=331701152-v2.2.4",
         "type": "module",
         "id": "1a480f1e8ae24f60808f839d79ef7ff6"
       },
@@ -111,12 +111,12 @@
       },
       {
         "id": "e50bce84a5ef446588a5103d78a5254b",
-        "url": "/local/community/kiosk-mode/kiosk-mode.js?v=497319128-v16.0.0",
+        "url": "/local/community/kiosk-mode/kiosk-mode.js?v=497319128-v16.1.0",
         "type": "module"
       },
       {
-        "id": "5628d7ee91714514a5a9c14d5fa6b222",
-        "url": "/dreame_vacuum/frontend.js?v=da9f7c2bf8d2d9d7872603db068fae11",
+        "id": "9ec892edfc534d208c597bf36e433338",
+        "url": "/dreame_vacuum/frontend.js?v=da9f7c2bf8d2d9d7bd2f2cb92e6203ca",
         "type": "module"
       }
     ]
