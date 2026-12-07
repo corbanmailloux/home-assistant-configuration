@@ -15,7 +15,7 @@ homekit:
         - input_boolean.movie_mode_active
         - cover.living_room_window_1_curtains # Cover group
         # - fan.living_room_fan # Seasonal
-        # - script.game_mode_start
+        - script.game_mode_start
 
         # Sunporch
         - light.sunporch_string_lights

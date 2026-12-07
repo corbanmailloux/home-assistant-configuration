@@ -69,3 +69,25 @@ run_sprinkler_with_fields:
         retain: false
         payload: '{"state": "OFF"}'
         topic: '{{ ''zigbee2mqtt/'' ~ device_name(input_entity_id) ~ ''/set'' }}'
+game_mode_start:
+  alias: Game Mode
+  description: 'Wake the gaming PC and set the living room to game lighting: reading,
+    colored, and cabinet lights off; corner lamp on.'
+  icon: mdi:gamepad-variant
+  sequence:
+  - alias: Wake the gaming PC
+    action: button.press
+    target:
+      entity_id: button.gaming_pc_wake
+    note: Magic packet only wakes the PC; harmless if it is already on.
+  - alias: Turn off reading, colored, and cabinet lights
+    action: light.turn_off
+    target:
+      entity_id:
+      - light.reading_lamp
+      - light.living_room_colored_light
+      - light.living_room_cabinet_lights
+  - alias: Turn on the corner lamp
+    action: light.turn_on
+    target:
+      entity_id: light.living_room_corner_lamp
