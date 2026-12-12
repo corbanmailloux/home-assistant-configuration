@@ -10,4 +10,4 @@ api:
 
 button:
   - platform: restart
-    name: "Device Restart"
+    name: "Restart ESPHome Device"

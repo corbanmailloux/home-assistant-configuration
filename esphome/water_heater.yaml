@@ -4,12 +4,18 @@ substitutions:
 
 packages:
   esphome-econet.esphome-econet: "github://esphome-econet/esphome-econet/build-yaml/econet-hpwh-esp32s3.yaml@main"
+  device_base: !include common/device_base.yaml
 
 esphome:
   name: ${name}
   name_add_mac_suffix: false
   friendly_name: ${friendly_name}
 
+# Upstream enables a fallback AP + captive portal; remove them.
 wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
+  ap: !remove
+captive_portal: !remove
+
+# Use the shared base's restart button instead of the upstream one.
+button:
+  - id: !remove restart_esp
