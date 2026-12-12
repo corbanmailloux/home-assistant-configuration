@@ -1,0 +1,15 @@
+substitutions:
+  name: water-heater
+  friendly_name: Water Heater
+
+packages:
+  esphome-econet.esphome-econet: "github://esphome-econet/esphome-econet/build-yaml/econet-hpwh-esp32s3.yaml@main"
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
