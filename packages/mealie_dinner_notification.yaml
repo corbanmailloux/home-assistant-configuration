@@ -1,5 +1,5 @@
 # Mealie Dinner Notification
-# Load tonight's dinner plan, extract the total time, and set a notification to start cooking at the right time to have dinner ready by 6:15 PM.
+# Load tonight's dinner plan, extract the total time, and set a notification to start cooking at the right time to have dinner ready by the configured target time.
 
 input_datetime:
   dinner_target_time:
@@ -29,9 +29,9 @@ automation:
     mode: single
     triggers:
       - trigger: time
-        at: "00:08:00"
+        at: "08:00:00"
       - trigger: time
-        at: "00:16:00"
+        at: "16:00:00"
       - trigger: state
         entity_id: input_datetime.dinner_target_time
 
@@ -42,22 +42,40 @@ automation:
           config_entry_id: 01KJXY75D445VF2H2HHWTA74XE
 
       - variables:
+          # Only dinner entries that actually link a recipe; a note-only entry
+          # (e.g. "leftovers") has recipe: null.
           recipe_name: >-
             {% set dinners = mealplan_response.mealplan
                | selectattr('entry_type','eq','dinner')
+               | selectattr('recipe')
                | list %}
             {{ (dinners | first).recipe.name if dinners else '' }}
 
           total_minutes: >-
             {% set dinners = mealplan_response.mealplan
                | selectattr('entry_type','eq','dinner')
+               | selectattr('recipe')
                | list %}
             {% if dinners %}
-              {#- Mealie returns strings like "5 hours" or "33 minutes". -#}
-              {% set total_time = (dinners | first).recipe.total_time | default('', true) %}
-              {% set hours = total_time | regex_findall('(\d+)\s*hour') | map('int') | list %}
-              {% set minutes = total_time | regex_findall('(\d+)\s*min') | map('int') | list %}
-              {{ (hours | sum) * 60 + (minutes | sum) }}
+              {% set recipe = (dinners | first).recipe %}
+              {#- Prefer Mealie's numeric fields. total_time is often null even
+                  when total_time_seconds is set (e.g. recipes created in newer
+                  Mealie versions or imported from a URL). -#}
+              {% set seconds = recipe.total_time_seconds | default(0, true) | int(0) %}
+              {% if seconds == 0 %}
+                {% set seconds = (recipe.prep_time_seconds | default(0, true) | int(0))
+                                 + (recipe.perform_time_seconds | default(0, true) | int(0)) %}
+              {% endif %}
+              {% if seconds > 0 %}
+                {#- Round up so dinner is not late by fractions of a minute. -#}
+                {{ (seconds / 60) | round(0, 'ceil') | int }}
+              {% else %}
+                {#- Legacy fallback: a display string like "1 hour 30 minutes". -#}
+                {% set total_time = recipe.total_time | default('', true) %}
+                {% set hours = total_time | regex_findall('(\d+)\s*hour') | map('int') | list %}
+                {% set minutes = total_time | regex_findall('(\d+)\s*min') | map('int') | list %}
+                {{ (hours | sum) * 60 + (minutes | sum) }}
+              {% endif %}
             {% else %}
               0
             {% endif %}
@@ -113,6 +131,7 @@ automation:
         data:
           title: "Start Cooking Now"
           message: >-
-            Start '{{ states('input_text.dinner_recipe_name') }}' ({{ states('input_number.dinner_total_minutes') | int }} min) now to have dinner ready by {{ today_at(states('input_datetime.dinner_target_time')).strftime('%-I:%M %p') }}.
+            {%- set minutes = states('input_number.dinner_total_minutes') | int(0) -%}
+            Start '{{ states('input_text.dinner_recipe_name') }}'{% if minutes > 0 %} ({{ minutes }} min){% endif %} now to have dinner ready by {{ today_at(states('input_datetime.dinner_target_time')).strftime('%-I:%M %p') }}.
           data:
             tag: "mealie_dinner_start"
