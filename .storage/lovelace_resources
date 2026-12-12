@@ -60,7 +60,7 @@
         "id": "39a732e40929449aab2045af85893af1"
       },
       {
-        "url": "/local/community/apexcharts-card/apexcharts-card.js?v=331701152-v2.2.4",
+        "url": "/local/community/apexcharts-card/apexcharts-card.js?v=331701152-v2.5.1",
         "type": "module",
         "id": "1a480f1e8ae24f60808f839d79ef7ff6"
       },
@@ -96,7 +96,7 @@
       },
       {
         "id": "460b34f886a84a4e9c0ec8dca3d81fdb",
-        "url": "/local/community/battery-state-card/battery-state-card.js?v=256292682-v4.3.0",
+        "url": "/local/community/battery-state-card/battery-state-card.js?v=256292682-v4.4.0",
         "type": "module"
       },
       {
@@ -115,8 +115,8 @@
         "type": "module"
       },
       {
-        "id": "9ec892edfc534d208c597bf36e433338",
-        "url": "/dreame_vacuum/frontend.js?v=da9f7c2bf8d2d9d7bd2f2cb92e6203ca",
+        "id": "4f548a1dd10344ef94397f861327af1d",
+        "url": "/dreame_vacuum/frontend.js?v=da9f7c2bf8d2d9d7c6b71473929459e8",
         "type": "module"
       }
     ]
