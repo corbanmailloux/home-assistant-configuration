@@ -36,20 +36,27 @@ This is the **live configuration of a running Home Assistant instance** (Home As
 
 ### ESPHome devices (`esphome/`)
 
-Build in a scratch copy, never in the live config tree, and never flash/OTA from here unless asked.
+Compile and validate freely; never flash/OTA unless asked.
+
+**Preferred: the Device Builder MCP** (registered as `esphome` in `~/.config/opencode/opencode.jsonc`).
+
+- `list_devices` → `validate_config` → `compile` (returns a job id) → poll `get_job`; never re-queue while a job runs. `install` OTA-flashes and is ask-gated; the config-writing tools are denied, so YAML edits go through git.
+- Endpoint: `http://10.12.1.110:6052/api/mcp` (the add-on on the HA host; re-resolve with `dscacheutil -q host -a name homeassistant.local` if the IP changes). It compiles the files under `esphome/` as-is — same bytes as this repo.
+- Compiles are offloaded to the paired ESPHome Device Builder app on this Mac (`/Users/corban/esphome`, remote-compute-only), so they finish in seconds and leave the HA host idle. That app must be running; a job's output paths / `source_label` show where the build ran. Without it, the add-on falls back to the HA Blue (slow).
+
+**Fallback: local CLI** (desktop app off, or offline work). Never point the build tree at the SMB mount:
 
 ```sh
-TMP=$(mktemp -d)
-cp -R esphome/common esphome/secrets.yaml "$TMP"/
-cp esphome/<device>.yaml "$TMP"/
-cd "$TMP"
+cd /Volumes/config/esphome
+export ESPHOME_DATA_DIR=~/Library/Caches/esphome-agent
 esphome config <device>.yaml    # fast schema/ID check
 esphome compile <device>.yaml   # the only real check: compiles the C++ lambdas
 ```
 
-- Run from the copy's root so `!include common/...` and `!secret` resolve; copy `common/` and `esphome/secrets.yaml` alongside the device file. Configs that pull `github://` packages (`ratgdo`, `esp-fbot`, `emporia_vue`) need network and clone into `.esphome/`.
+- `ESPHOME_DATA_DIR` keeps `.esphome/` (build dir, PlatformIO state) on local disk; building in-tree over SMB takes many minutes (one 10-minute run had 6 s of CPU). Measured locally: ~35 s cold, <1 s incremental. Use a per-device data dir to build in parallel.
+- `!include common/...` and `!secret` resolve because the command runs from `esphome/`. Configs that pull `github://` packages (`ratgdo`, `esp-fbot`, `emporia_vue`) need network and clone into `.esphome/`.
 - `esphome config` (and `compile --only-generate`) do **not** catch C++ mistakes in lambdas — only a full `compile` does. Never report an ESPHome change as verified off schema validation alone.
-- The CLI is Homebrew's `esphome`; keep it in step with the ESPHome add-on (`esphome version`, `brew upgrade esphome` if behind). A first ESP32 build may download ~1 GB of toolchain, but the Device Builder has usually already populated `~/Library/Caches/esphome/idf`. If a build can't find a toolchain, use the bundled interpreter, which reuses that cache:
+- Keep the Homebrew CLI in step with the add-on (`esphome version`, `brew upgrade esphome` if behind). If a build can't find a toolchain, the bundled interpreter reuses the Device Builder cache:
   `"$HOME/Library/Application Support/io.esphome.builder/python/bin/python3" -m esphome compile <device>.yaml`
 - Lambda gotcha: ESPHome rewrites `id(x).` to a pointer dereference only when the `.` is immediately adjacent. Splitting `id(light)` and `.turn_on()` across lines emits the raw pointer and fails to compile.
-- `.esphome/` and `**/.pioenvs/` are gitignored build output; delete the scratch copy when done. Flashing stays a manual step in the ESPHome dashboard/add-on.
+- `.esphome/` and `**/.pioenvs/` are gitignored build output; a `.esphome/` inside `esphome/` means something built in-tree.
