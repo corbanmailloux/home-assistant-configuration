@@ -383,7 +383,7 @@
                     {
                       "type": "weblink",
                       "name": "Printer UI",
-                      "url": "http://192.168.1.53/#/",
+                      "url": "http://10.12.1.53/#/",
                       "icon": "mdi:cloud-print-outline"
                     }
                   ]

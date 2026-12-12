@@ -4,6 +4,6 @@
 # https://github.com/johnDorian/rockbin
 sensor:
   - platform: rest
-    resource: http://192.168.1.83:9999/status
+    resource: http://10.12.1.83:9999/status
     name: Rockbin Version
     value_template: "{{ value_json.version }}"
