@@ -2901,3 +2901,30 @@
       brightness_pct: 100
       transition: 2
   mode: single
+- id: '1796950439473'
+  alias: Living Room TV - Power On via Apple TV CEC
+  description: Handles webOS TV turn-on requests by waking the Apple TV, which powers
+    on the TV and switches to its HDMI input over HDMI-CEC.
+  triggers:
+  - trigger: webostv.turn_on
+    entity_id: media_player.lg_oled_tv
+  conditions:
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: media_player.lg_oled_tv
+      state: 'on'
+  actions:
+  - alias: Wake the Apple TV over the local network
+    action: remote.send_command
+    target:
+      entity_id: remote.living_room_apple_tv
+    data:
+      command: wakeup
+    continue_on_error: true
+  - alias: Fallback wake through the Apple TV media player
+    action: media_player.turn_on
+    target:
+      entity_id: media_player.living_room_apple_tv
+    continue_on_error: true
+  mode: single

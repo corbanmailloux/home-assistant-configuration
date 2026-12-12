@@ -72,7 +72,8 @@ run_sprinkler_with_fields:
 game_mode_start:
   alias: Game Mode
   description: 'Wake the gaming PC and set the living room to game lighting: reading,
-    colored, and cabinet lights off; corner lamp on.'
+    colored, and cabinet lights off; corner lamp on. Turns on the TV through the webOS
+    power-on automation and selects the PC input.'
   icon: mdi:gamepad-variant
   sequence:
   - alias: Wake the gaming PC
@@ -91,3 +92,29 @@ game_mode_start:
     action: light.turn_on
     target:
       entity_id: light.living_room_corner_lamp
+  - alias: Make sure the TV is on
+    if:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: media_player.lg_oled_tv
+        state: 'on'
+    then:
+    - alias: Request TV power-on (the webOS power-on automation wakes the Apple TV
+        over CEC)
+      action: media_player.turn_on
+      target:
+        entity_id: media_player.lg_oled_tv
+    - alias: Wait for the TV to report on
+      wait_template: '{{ is_state(''media_player.lg_oled_tv'', ''on'') }}'
+      timeout: 00:00:45
+      continue_on_timeout: false
+    - alias: Let CEC and webOS settle
+      delay: 00:00:05
+  - alias: Switch the TV to the PC input
+    action: media_player.select_source
+    target:
+      entity_id: media_player.lg_oled_tv
+    data:
+      source: PC
+  mode: single
