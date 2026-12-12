@@ -118,6 +118,11 @@
         "id": "4f548a1dd10344ef94397f861327af1d",
         "url": "/dreame_vacuum/frontend.js?v=da9f7c2bf8d2d9d7c6b71473929459e8",
         "type": "module"
+      },
+      {
+        "id": "08e242a379b948e083dcda0988bb650a",
+        "url": "/local/community/mealie-card/mealie-card.js?v=1075670340-v4.4.1-p1",
+        "type": "module"
       }
     ]
   }

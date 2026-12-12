@@ -411,6 +411,37 @@
               }
             },
             {
+              "type": "custom:mealie-mealplan-card",
+              "config_entry_id": "01KJXY75D445VF2H2HHWTA74XE",
+              "url": "https://mealie.local.corb.co",
+              "day_offset": "0-2",
+              "days_layout": "horizontal",
+              "days_columns": 3,
+              "entry_types": [
+                "dinner"
+              ],
+              "show_image": true,
+              "show_total_time": true,
+              "show_prep_time": false,
+              "show_perform_time": false,
+              "show_rating": false,
+              "show_servings": false,
+              "show_add_recipe_button": false,
+              "show_random_button": false,
+              "show_note_button": false,
+              "show_edit_mealplan_button": false,
+              "show_delete_mealplan_button": false,
+              "show_shopping_list_button": false,
+              "show_view_recipe_button": false,
+              "show_recipe_menu": false,
+              "recipe_tap_action": "view_recipe",
+              "recipe_hold_action": "none",
+              "recipe_double_tap_action": "none",
+              "card_mod": {
+                "style": ".time-row-label, .time-row-value { font-size: 10px; white-space: nowrap; }\n.time-row-icon { --mdc-icon-size: 12px; }\n/* only dinners are shown, so the type pill adds nothing */\n.recipe-type { display: none !important; }"
+              }
+            },
+            {
               "type": "custom:layout-break"
             },
             {
