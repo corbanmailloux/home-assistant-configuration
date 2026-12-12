@@ -1,5 +1,6 @@
-# Mealie Dinner Notification
+# Mealie Dinner Notifications
 # Load tonight's dinner plan, extract the total time, and set a notification to start cooking at the right time to have dinner ready by the configured target time.
+# Also, each night, check tomorrow's plan for recipes tagged `may-need-thawing` and remind to move them to the fridge.
 
 input_datetime:
   dinner_target_time:
@@ -135,3 +136,65 @@ automation:
             Start '{{ states('input_text.dinner_recipe_name') }}'{% if minutes > 0 %} ({{ minutes }} min){% endif %} now to have dinner ready by {{ today_at(states('input_datetime.dinner_target_time')).strftime('%-I:%M %p') }}.
           data:
             tag: "mealie_dinner_start"
+
+  # Night-before thaw reminder. Mealie has no native "needs thawing" flag, so a
+  # recipe tag does the work: tag a recipe `may-need-thawing` and this checks
+  # tomorrow's dinner each evening. Mealie slugs tag names, so "May need thawing"
+  # matches the same slug.
+  - id: mealie_thaw_reminder
+    alias: "Mealie - Thaw reminder for tomorrow's dinner"
+    mode: single
+    triggers:
+      - trigger: time
+        at: "20:30:00"
+
+    actions:
+      - variables:
+          tomorrow: "{{ (now() + timedelta(days=1)).date() }}"
+
+      - action: mealie.get_mealplan
+        response_variable: plan
+        data:
+          config_entry_id: 01KJXY75D445VF2H2HHWTA74XE
+          start_date: "{{ tomorrow }}"
+          end_date: "{{ tomorrow }}"
+
+      - variables:
+          # Only dinner entries that link a recipe. Note-only entries have
+          # recipe: null; placeholder recipes (e.g. "Leftovers") carry no tag.
+          thaw: >-
+            {%- set found = namespace(items=[]) -%}
+            {%- for entry in plan.mealplan | default([]) -%}
+              {%- if entry.entry_type == 'dinner' and entry.recipe -%}
+                {%- set slugs = entry.recipe.tags | default([])
+                                 | map(attribute='slug') | list -%}
+                {%- if 'may-need-thawing' in slugs -%}
+                  {%- set found.items = found.items + [{
+                        'name': entry.recipe.name,
+                        'slug': entry.recipe.slug,
+                        'detail': entry.title or entry.description or ''
+                      }] -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {{ found.items }}
+
+      - condition: template
+        value_template: "{{ thaw | count > 0 }}"
+
+      - action: notify.corban
+        data:
+          title: "Thaw for tomorrow"
+          message: >-
+            {%- for item in thaw -%}
+              {{- ('' if loop.first else '\n') ~ '• ' ~ item.name -}}
+              {%- if item.detail %} — {{ item.detail }}{% endif -%}
+            {%- endfor %}
+          data:
+            tag: "mealie_thaw_reminder"
+            url: >-
+              {%- if thaw | count == 1 -%}
+                https://mealie.local.corb.co/g/home/r/{{ (thaw | first).slug }}
+              {%- else -%}
+                https://mealie.local.corb.co/g/home/meal-plan
+              {%- endif -%}
