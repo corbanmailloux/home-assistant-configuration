@@ -1683,7 +1683,60 @@
           ],
           "title": "Archive",
           "badges": [],
-          "cards": []
+          "cards": [
+            {
+              "type": "custom:mini-graph-card",
+              "decimals": 0,
+              "hours_to_show": 24,
+              "points_per_hour": 2,
+              "line_width": 3,
+              "height": 70,
+              "min_bound_range": 6,
+              "entities": [
+                {
+                  "entity": "sensor.living_room_temperature",
+                  "name": "Living",
+                  "color": "#4caf50",
+                  "show_legend_state": true
+                },
+                {
+                  "entity": "sensor.office_temperature",
+                  "name": "Office",
+                  "color": "#42a5f5",
+                  "show_legend_state": true
+                },
+                {
+                  "entity": "sensor.bedroom_temperature",
+                  "name": "Bedroom",
+                  "color": "#ab47bc",
+                  "show_legend_state": true
+                },
+                {
+                  "entity": "sensor.basement_temperature_sensor_temperature",
+                  "name": "Basement",
+                  "color": "#8d9aa5",
+                  "show_legend_state": true
+                }
+              ],
+              "show": {
+                "icon": false,
+                "points": false,
+                "labels": false,
+                "fill": false,
+                "extrema": false,
+                "average": false,
+                "state": false,
+                "name": false
+              },
+              "align_header": "left",
+              "unit": "°",
+              "card_mod": {
+                "style": "ha-card .header { display: none; }\nha-card .graph__legend__item { font-size: 0.85em; }\n"
+              },
+              "lower_bound": "~58",
+              "upper_bound": "~72"
+            }
+          ]
         }
       ]
     }
